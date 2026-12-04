@@ -228,7 +228,7 @@ void FluxLimitedDiffusion::Init(Input& input, DataBlock* datain) {
   std::vector<int> mapVars;
   mapVars.push_back(ntarget);
 
-  this->mpi.Init(data->mygrid, {0}, data->nghost.data(), data->np_int.data());
+  this->mpi.Init(data->mygrid, mapVars, data->nghost, data->np_int, data->lbound, data->rbound);
 #endif
 
   // Update solver when provided
