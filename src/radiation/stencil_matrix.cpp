@@ -11,6 +11,7 @@
 #include "stencil_matrix.hpp"
 
 #include <memory>
+#include <vector>
 
 #include "boundary_utils.hpp"
 #include "dataBlock.hpp"
@@ -38,7 +39,10 @@ void StencilMatrix::init() {
 
 #ifdef WITH_MPI
   mpi = std::make_shared<Mpi>();
-  mpi->Init(data->mygrid, {0}, data->nghost.data(), data->np_int.data());
+  int ntarget = 0;
+  std::vector<int> mapVars;
+  mapVars.push_back(ntarget);
+  mpi->Init(data->mygrid, mapVars, data->nghost, data->np_int, data->lbound, data->rbound);
 #endif
 }
 
